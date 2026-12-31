@@ -1,143 +1,39 @@
-<!--
-  Put terminal-matrix.svg in: assets/terminal-matrix.svg
-  This README deliberately avoids HTML tables: GitHub's responsive rendering often
-  causes the uneven spacing you saw. The visual terminal is an animated SVG image.
--->
+<!-- The pictures are drawn by art/make.py. They move by themselves and need nothing from anywhere else. -->
 
-<p align="left">
-  <img src="https://raw.githubusercontent.com/Zakarya-Oukil/Zakarya-Oukil/main/assets/terminal-matrix.svg" width="100%" alt="Animated terminal header for Zakarya Oukil" />
+<p align="center"><img src="assets/hero.svg" width="100%" alt="Zakarya Oukil. Junior penetration tester and software engineer, master’s student in cybersecurity. eJPT and BTL1 certified, studying for Security+. My portrait, wearing a half mask of polished metal, lit red from one side and blue from the other."></p>
+
+<p align="center">
+<a href="https://zakaryaoukil.com"><img src="assets/b-site.svg" height="46" alt="zakaryaoukil.com: my site"></a>
+<a href="https://www.linkedin.com/in/zakaryaoukil/"><img src="assets/b-linkedin.svg" height="46" alt="LinkedIn: zakaryaoukil"></a>
 </p>
 
-<h3 align="left"><code>Zakarya-Oukil@github:~$ ./identity.sh</code></h3>
+I build tools end to end, from reconnaissance to threat intelligence to multi-agent systems. Final year of a master’s in cybersecurity at HIS University.
 
-<p align="left">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/portrait?username=Zakarya-Oukil&theme=aurora&style=terminal&mode=light" />
-    <img src="https://www.gitskins.com/api/section/portrait?username=Zakarya-Oukil&theme=aurora&style=terminal&mode=dark" width="300" align="left" alt="ASCII terminal portrait of Zakarya-Oukil" />
-  </picture>
-</p>
+<img src="assets/h-cases.svg" width="100%" alt="Case files">
 
-```console
-┌──(zakarya㉿github)-[~/profile]
-└─$ cat identity.txt
+<a href="https://github.com/Zakarya-Oukil/Zaks_Spider"><img src="assets/case-spider.svg" width="100%" alt="Zak’s Spider: reconnaissance and pentest toolkit. 130 commands in 9 categories that fill in your target as you type, a crawler for DNS, certificates and headers, and a graph that ties the notes together. For authorized tests and labs."></a>
 
-name        : Zakarya Oukil
-role        : Full-stack developer
-education   : Final-year Cybersecurity Master's student
-university  : HIS University
-mindset     : Build → learn → test → improve
+<a href="https://github.com/Zakarya-Oukil/sentinel-shield"><img src="assets/case-shield.svg" width="100%" alt="Sentinel Shield: phishing detection for SOC analysts. A classifier reads the message, an analyst decides the case. FastAPI, Next.js, Docker."></a>
 
-└─$ echo "Welcome to my terminal."
-```
+<a href="https://github.com/Zakarya-Oukil/ZakOS"><img src="assets/case-zakos.svg" width="100%" alt="ZakOS: a multi-agent operating system in the browser, with a graph of notes, an editor that writes to a local vault, and a cockpit for agents."></a>
 
-<br clear="left" />
+<img src="assets/h-bench.svg" width="100%" alt="On the bench">
 
-<p align="left">
-  <img src="https://tse4.mm.bing.net/th/id/OIP.W9LqgTD3l-y4XtZE9PwiqAHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" width="72" align="left" alt="HIS University logo" />
-</p>
+<img src="assets/bench.svg" width="100%" alt="A whole SOC on one laptop, for my master’s thesis: an attacker machine, Wazuh sees it, TheHive turns it into a case, MISP knows the usual suspects.">
 
-```console
-[ education ] HIS University · Master's in Cybersecurity · Final year
-```
+<img src="assets/h-kit.svg" width="100%" alt="Toolkit">
 
-<br clear="left" />
+<img src="assets/kit.svg" width="100%" alt="Break: Active Directory and Kerberos, web and API authentication, exploit chaining and CVSS, reports. Defend: Sigma, Suricata and YARA, SIEM triage and MITRE ATT&CK, memory forensics, threat hunting. Build: TypeScript, React, Next.js, Python, FastAPI, C and C++, Docker, Kubernetes, Linux kernel and eBPF.">
 
-<p align="left">
-  <a href="https://www.linkedin.com/in/zakaryaoukil/"><img src="https://img.shields.io/badge/LinkedIn-06130f?style=flat-square&logo=linkedin&logoColor=00f5b8&labelColor=06130f" alt="LinkedIn" /></a>
-  <a href="https://zakarya-oukil-flagship.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-06130f?style=flat-square&logo=vercel&logoColor=00f5b8&labelColor=06130f" alt="Portfolio" /></a>
-  <a href="https://github.com/Zakarya-Oukil"><img src="https://img.shields.io/badge/GitHub-06130f?style=flat-square&logo=github&logoColor=00f5b8&labelColor=06130f" alt="GitHub" /></a>
-</p>
+<img src="assets/h-more.svg" width="100%" alt="More evidence">
 
----
-
-<h3 align="left"><code>Zakarya-Oukil@github:~$ cat interests.log</code></h3>
-
-```console
-[01] Full-stack web development
-[02] Secure software development and cybersecurity foundations
-[03] Linux, containers, cloud-native tooling, and DevOps
-[04] AI experiments and agentic systems
-[05] CTFs, university labs, and project-based learning
-```
-
-<h3 align="left"><code>Zakarya-Oukil@github:~$ ls --stack</code></h3>
-
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,nodejs,python,fastapi,docker,kubernetes,postgres,mongodb,linux,bash,git,githubactions&perline=15&theme=dark" alt="TypeScript, JavaScript, React, Next.js, Node.js, Python, FastAPI, Docker, Kubernetes, PostgreSQL, MongoDB, Linux, Bash, Git, and GitHub Actions" />
-</p>
-
----
-
-<h3 align="left"><code>Zakarya-Oukil@github:~$ find ~/repositories -maxdepth 1 -type d</code></h3>
-
-```text
-~/repositories
-├── Obisidian                         # featured project
-├── HermesTemplates                   # templates for Hermes-based workflows
-├── Sentinel-AI                       # featured project
-├── BioAuth                           # featured project
-├── tp_Biometrie                      # biometric analysis and integration logic
-├── za-campus                         # university learning management system
-├── zakarya-oukil-flagship            # personal portfolio
-├── za-chat                           # privacy-first real-time messaging platform
-├── raqaba-cloud-saas                 # Arabic-first cloud POS and inventory SaaS
-├── sentinel-shield                   # AI-powered threat intelligence project
-├── AgenticOS                         # Jarvis-style personal operating system
-└── zakarya-cybersecurity-portfolio   # cybersecurity portfolio
-```
-
-### Open a repository
-
-- [`cd ~/repositories/Obisidian`](https://github.com/Zakarya-Oukil/Obisidian)
-- [`cd ~/repositories/HermesTemplates`](https://github.com/Zakarya-Oukil/HermesTemplates)
-- [`cd ~/repositories/Sentinel-AI`](https://github.com/Zakarya-Oukil/Sentinel-AI)
-- [`cd ~/repositories/BioAuth`](https://github.com/Zakarya-Oukil/BioAuth)
-- [`cd ~/repositories/tp_Biometrie`](https://github.com/Zakarya-Oukil/tp_Biometrie)
-- [`cd ~/repositories/za-campus`](https://github.com/Zakarya-Oukil/za-campus)
-- [`cd ~/repositories/zakarya-oukil-flagship`](https://github.com/Zakarya-Oukil/zakarya-oukil-flagship)
-- [`cd ~/repositories/za-chat`](https://github.com/Zakarya-Oukil/za-chat)
-- [`cd ~/repositories/raqaba-cloud-saas`](https://github.com/Zakarya-Oukil/raqaba-cloud-saas)
-- [`cd ~/repositories/sentinel-shield`](https://github.com/Zakarya-Oukil/sentinel-shield)
-- [`cd ~/repositories/AgenticOS`](https://github.com/Zakarya-Oukil/AgenticOS)
-- [`cd ~/repositories/zakarya-cybersecurity-portfolio`](https://github.com/Zakarya-Oukil/zakarya-cybersecurity-portfolio)
-
----
-
-<h3 align="left"><code>Zakarya-Oukil@github:~$ ./telemetry --live</code></h3>
-
-<p align="left">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/heatmap?username=Zakarya-Oukil&theme=aurora&style=terminal&mode=light" />
-    <img src="https://www.gitskins.com/api/section/heatmap?username=Zakarya-Oukil&theme=aurora&style=terminal&mode=dark" width="100%" alt="Terminal-styled contribution heatmap" />
-  </picture>
-</p>
-
-<p align="left">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=Zakarya-Oukil&show_icons=true&hide_border=true&title_color=00f5b8&icon_color=00f5b8&text_color=c9d1d9&bg_color=00000000" alt="GitHub statistics" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Zakarya-Oukil&layout=compact&hide_border=true&title_color=00f5b8&text_color=c9d1d9&bg_color=00000000" alt="Most used programming languages" />
-</p>
-
-<p align="left">
-  <img src="https://github-readme-streak-stats.herokuapp.com?user=Zakarya-Oukil&hide_border=true&background=00000000&ring=00F5B8&fire=00F5B8&currStreakLabel=00F5B8&sideLabels=C9D1D9&dates=8B949E&sideNums=C9D1D9&currStreakNum=FFFFFF" alt="GitHub contribution streak" />
-</p>
-
-<h3 align="left"><code>Zakarya-Oukil@github:~$ ./snake.sh</code></h3>
-
-<p align="left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Zakarya-Oukil/Zakarya-Oukil/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Zakarya-Oukil/Zakarya-Oukil/output/github-contribution-grid-snake.svg" />
-    <img src="https://raw.githubusercontent.com/Zakarya-Oukil/Zakarya-Oukil/output/github-contribution-grid-snake-dark.svg" alt="GitHub contribution snake animation" />
-  </picture>
-</p>
-
-```console
-┌──(zakarya㉿github)-[~]
-└─$ exit
-
-Session closed. Keep building.
-```
-
-<p align="left">
-  <img src="https://komarev.com/ghpvc/?username=Zakarya-Oukil&style=flat-square&color=00f5b8&label=PROFILE+PACKETS" alt="Profile views" />
-</p>
+<table>
+<tr><td><a href="https://github.com/Zakarya-Oukil/CryptoGraphyProject"><b>CryptoGraphyProject</b></a></td><td>RSA and hybrid encryption, a cyclic attack on textbook RSA, and a voting booth on Paillier (in French)</td></tr>
+<tr><td><a href="https://github.com/Zakarya-Oukil/Sentinel-AI"><b>Sentinel-AI</b></a></td><td>credit card fraud, found with machine learning in a public data set</td></tr>
+<tr><td><a href="https://github.com/Zakarya-Oukil/BioAuth"><b>BioAuth</b></a></td><td>signing in with your face</td></tr>
+<tr><td><a href="https://github.com/Zakarya-Oukil/escape"><b>escape</b></a></td><td>The Great Escape: a talk on isolating programs</td></tr>
+<tr><td><a href="https://github.com/Zakarya-Oukil/za-chat"><b>za-chat</b></a></td><td>real-time messaging that keeps to itself</td></tr>
+<tr><td><a href="https://github.com/Zakarya-Oukil/raqaba-cloud-saas"><b>raqaba-cloud-saas</b></a></td><td>Arabic-first point of sale and inventory for Algerian shops</td></tr>
+<tr><td><a href="https://github.com/Zakarya-Oukil/za-campus"><b>za-campus</b></a></td><td>a learning platform for universities</td></tr>
+<tr><td><a href="https://github.com/Zakarya-Oukil/portfolio"><b>portfolio</b></a></td><td>the site with the masks</td></tr>
+</table>
