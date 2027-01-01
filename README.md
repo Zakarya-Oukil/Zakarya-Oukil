@@ -1,6 +1,6 @@
 <!-- The pictures are drawn by art/make.py. They move by themselves and need nothing from anywhere else. -->
 
-<p align="center"><img src="assets/hero.svg" width="100%" alt="Zakarya Oukil. Junior penetration tester and software engineer, master’s student in cybersecurity. eJPT and BTL1 certified, studying for Security+. My portrait, wearing a half mask of polished metal, lit red from one side and blue from the other."></p>
+<p align="center"><img src="assets/hero.svg" width="100%" alt="Zakarya Oukil. Junior penetration tester and software engineer, master’s student in cybersecurity. eJPT and BTL1 certified, studying for Security+. My face in the rain, lit red from one side and blue from the other. The power cuts, lightning strikes, and the lamps come back one by one."></p>
 
 <p align="center">
 <a href="https://zakaryaoukil.com"><img src="assets/b-site.svg" height="46" alt="zakaryaoukil.com: my site"></a>

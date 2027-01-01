@@ -1,18 +1,16 @@
 """Draws the pictures of the profile page:   python3 art/make.py      (writes assets/*.svg)
 
 They are SVG that moves by itself. GitHub gives a picture neither fonts nor scripts, so every letter is an outline: each one is drawn once and then used
-wherever it occurs. Needs pycairo, Pillow and two open fonts, Anton and JetBrains Mono. portrait.webp is my photo and my own mask, both from
-zakaryaoukil.com, rendered in polished metal by mask/render.py; glow.webp is only what shines on it.
+wherever it occurs. Needs pycairo and two open fonts, Anton and JetBrains Mono. face.avif is a film of my own photo, shot frame by
+frame with the shaders of zakaryaoukil.com; face.webp is its first frame, for people who asked for less movement.
 
 Two colours, two teams: red is for attack (pentesting, the attacker, eJPT), blue for defence and for everything else.
 """
 import base64
-import io
 import math
 from pathlib import Path
 
 import cairo
-from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "assets"
@@ -84,21 +82,11 @@ def frame(w, h, cut=22, a=BLUE, b=BLUE):
 
 
 def hero():
+    """The banner, a film of ten seconds: the power cuts, lightning, and the lamps find me one by one."""
     W, H, t = 1200, 500, Type()
-    def kept(name, wide, quality):
-        img = Image.open(HERE / name).convert("RGBA")
-        img = img.resize((wide, round(wide * img.height / img.width)), Image.LANCZOS)
-        buf = io.BytesIO()
-        img.save(buf, "WEBP", quality=quality, method=6)
-        return base64.b64encode(buf.getvalue()).decode()
-    # the picture is 600 x 680 of the photo's own points; the face is in the middle of them at 321
-    k, cx = 1.24, 926
-    x0, y0 = cx - 321 * k, -76
-    grid = "".join(f"M{x},0V{H}" for x in range(40, W, 40)) + "".join(f"M0,{y}H{W}" for y in range(20, H, 40))
-    me = f'<image href="data:image/webp;base64,{kept("portrait.webp", 1060, 85)}" x="{n(x0)}" y="{y0}" width="{n(600 * k)}" height="{n(680 * k)}"/>'
-    glow = f'<image class="glow" href="data:image/webp;base64,{kept("glow.webp", 265, 70)}" x="{n(x0 + 190 * k)}" y="{n(y0 + 215 * k)}" width="{n(265 * k)}" height="{n(210 * k)}"/>'
-    first, second = "ZAKARYA", "OUKIL"
-    name = lambda col1, col2, more="": f'<g {more}>{t.say(first, 58, 212, 150, col1, "Anton", gap=2)}{t.say(second, 58, 366, 150, col2, "Anton", gap=2)}</g>'
+    picture = lambda name, kind, cls: f'<image class="{cls}" href="data:image/{kind};base64,{base64.b64encode((HERE / name).read_bytes()).decode()}" width="{W}" height="{H}"/>'
+    first = lambda col: t.say("ZAKARYA", 58, 212, 150, col, "Anton", gap=2)
+    second = lambda col: t.say("OUKIL", 58, 366, 150, col, "Anton", gap=2)
     typed, defs, delay, size = [], [], .3, 18.5
     lines = ((("$ ", BLUE), ("whoami", ICE)), (("junior penetration tester", HOT), (", software engineer", TEXT)), (("master’s student in cybersecurity", TEXT),))
     for i, parts in enumerate(lines):
@@ -117,30 +105,26 @@ def hero():
         chips.append(f'<g class="chip" style="animation-delay:{.7 + len(chips) * .14:.2f}s"><path d="M{n(x)},24H{n(x + w - 9)}L{n(x + w)},33V54H{n(x + 9)}L{n(x)},45Z" fill="{col or RAISED}" fill-opacity="{.18 if col else 1}" stroke="{col or "#ffffff"}" stroke-opacity="{1 if col else .25}"/>'
                      f'<circle cx="{n(x + 16)}" cy="39" r="4" fill="{dot}"/>{t.say(text, x + 29, 44, 14.5, TEXT if col else DIM, bold=True)}</g>')
         x += w + 12
-    body = f'''{frame(W, H, 30, RED, BLUE)}<g clip-path="url(#in)"><rect width="{W}" height="{H}" fill="url(#left)"/><path d="{grid}" stroke="url(#two)" stroke-opacity=".10"/><ellipse cx="{cx + 130}" cy="230" rx="300" ry="290" fill="url(#halo)"/><ellipse cx="{cx - 170}" cy="230" rx="240" ry="270" fill="url(#ember)"/>
-<g class="rise"><g mask="url(#floor)">{me}</g>{glow}</g>
-<g class="cut a" clip-path="url(#s1)">{me}</g><g class="cut b" clip-path="url(#s2)">{me}</g>
-<g class="scan"><rect x="{cx - 285}" y="-46" width="570" height="46" fill="url(#beam)"/><rect x="{cx - 285}" width="570" height="1.6" fill="{ICE}"/></g></g>
-{"".join(chips)}<g class="nm">{name(TEXT, BLUE)}</g><g class="gl one">{name(HOT, HOT)}</g><g class="gl two">{name(ICE, TEXT)}</g>
+    # The still lies under the film for people who asked for less movement, and until the film has loaded.
+    body = f'''<g clip-path="url(#in)"><rect width="{W}" height="{H}" fill="{BG}"/>{picture("face.webp", "webp", "still")}{picture("face.avif", "avif", "loop")}<rect width="{W}" height="{H}" fill="url(#left)"/></g>
+{"".join(chips)}<g class="nm"><g class="hit"><g class="l1">{first(TEXT)}</g><g class="lit">{first(HOT)}</g><g class="l2">{second(BLUE)}</g></g></g><g class="gl one">{first(HOT)}{second(HOT)}</g><g class="gl two">{first(ICE)}{second(TEXT)}</g>
 {"".join(typed)}<rect class="cur" x="{n(60 + t.width(lines[2][0][0], size) + 6)}" y="446" width="10" height="21" fill="{BLUE}"/>'''
-    style = '''.ty{transform-box:fill-box;transform-origin:0 0;animation-name:ty;animation-fill-mode:both}@keyframes ty{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.cur{animation:blink 1.05s steps(1) infinite}@keyframes blink{50%{opacity:0}}
-.chip{animation:in .35s ease-out both}@keyframes in{from{transform:translateX(-14px)}}
-.nm{animation:nm .5s steps(5) both}@keyframes nm{from{transform:translateX(-26px)}}
-.gl{mix-blend-mode:screen;opacity:0;animation:gl 6.5s steps(1) 1.4s infinite}.two{animation-name:gm}
-@keyframes gl{0%,91%,100%{opacity:0}92%{opacity:.8;transform:translate(-9px,0);clip-path:inset(18% 0 62% 0)}94%{opacity:.8;transform:translate(7px,0);clip-path:inset(58% 0 22% 0)}96%{opacity:.7;transform:translate(-5px,0);clip-path:inset(76% 0 8% 0)}98%{opacity:0}}
-@keyframes gm{0%,91%,100%{opacity:0}92%{opacity:.8;transform:translate(9px,0);clip-path:inset(30% 0 50% 0)}94%{opacity:.8;transform:translate(-8px,0);clip-path:inset(8% 0 78% 0)}96%{opacity:.7;transform:translate(6px,0);clip-path:inset(64% 0 20% 0)}98%{opacity:0}}
-.rise{animation:rise 1.1s cubic-bezier(.2,.8,.3,1) both}@keyframes rise{from{transform:translateY(26px)}}
-.glow{mix-blend-mode:screen;animation:glow 4.6s ease-in-out infinite}@keyframes glow{0%,100%{opacity:.18}50%{opacity:.85}}
-.scan{animation:scan 5.6s cubic-bezier(.5,0,.5,1) 1.6s infinite both}@keyframes scan{0%{transform:translateY(-10px)}62%,100%{transform:translateY(560px)}}
-.cut{opacity:0;animation:ca 6.5s steps(1) 1.4s infinite}.b{animation-name:cb}@keyframes ca{0%,91%,97%{opacity:0}92%{opacity:1;transform:translateX(-16px)}95%{opacity:1;transform:translateX(9px)}}@keyframes cb{0%,92%,97%{opacity:0}93%{opacity:1;transform:translateX(18px)}95%{opacity:1;transform:translateX(-7px)}}'''
-    more = f'''<clipPath id="in"><path d="M2,2H{W - 30}L{W - 2},30V{H - 2}H30L2,{H - 30}Z"/></clipPath><clipPath id="s1"><rect x="560" y="214" width="640" height="34"/></clipPath><clipPath id="s2"><rect x="560" y="312" width="640" height="28"/></clipPath>
-<radialGradient id="halo"><stop offset="0" stop-color="{SEA}" stop-opacity=".85"/><stop offset=".55" stop-color="#062c4c" stop-opacity=".45"/><stop offset="1" stop-color="{BG}" stop-opacity="0"/></radialGradient>
-<radialGradient id="ember"><stop offset="0" stop-color="{DEEP}" stop-opacity=".62"/><stop offset="1" stop-color="{BG}" stop-opacity="0"/></radialGradient>
-<linearGradient id="left"><stop offset="0" stop-color="{DEEP}" stop-opacity=".20"/><stop offset=".45" stop-color="{BG}" stop-opacity="0"/></linearGradient><linearGradient id="two" gradientUnits="userSpaceOnUse" x1="0" x2="{W}" y1="0" y2="0"><stop offset=".35" stop-color="{RED}"/><stop offset=".65" stop-color="{ICE}"/></linearGradient>
-<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="floor"><rect x="560" y="-40" width="640" height="560" fill="url(#fade)"/></mask>
-<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BLUE}" stop-opacity="0"/><stop offset="1" stop-color="{BLUE}" stop-opacity=".34"/></linearGradient>{"".join(defs)}'''
-    return svg(W, H, "Zakarya Oukil. Junior penetration tester and software engineer, master’s student in cybersecurity. eJPT and BTL1 certified, studying for Security+. My portrait, wearing a half mask of polished metal, lit red from one side and blue from the other.", t, body, style, more)
+    at = 69  # the thunder, in hundredths of the film
+    cuts = lambda name, *steps: f"@keyframes {name}{{0%,{at - .1:.1f}%,{at + 4.4:.1f}%,100%{{opacity:0}}" + "".join(f"{at + i * 1.6:.1f}%{{opacity:.8;transform:translateX({dx}px);clip-path:inset({a}% 0 {b}% 0)}}" for i, (dx, a, b) in enumerate(steps)) + "}"
+    style = f'''.ty{{transform-box:fill-box;transform-origin:0 0;animation-name:ty;animation-fill-mode:both}}@keyframes ty{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
+.cur{{animation:blink 1.05s steps(1) {delay:.2f}s infinite backwards}}@keyframes blink{{0%{{opacity:0}}50%{{opacity:1}}}}
+.chip{{animation:in .35s ease-out both}}@keyframes in{{from{{transform:translateX(-14px)}}}}
+.nm{{animation:nm .5s steps(5) both}}@keyframes nm{{from{{transform:translateX(-26px)}}}}
+.hit{{animation:hit 10s linear infinite}}@keyframes hit{{0%,{at - .1:.1f}%,{at + 5:.1f}%,100%{{transform:none}}{at:.1f}%{{transform:translate(-9px,3px)}}{at + .8:.1f}%{{transform:translate(6px,-3px)}}{at + 1.8:.1f}%{{transform:translate(-4px,2px)}}{at + 3:.1f}%{{transform:translate(2px,-1px)}}}}
+.gl{{mix-blend-mode:screen;opacity:0;animation:gl 10s steps(1) infinite}}.two{{animation-name:gm}}{cuts("gl", (-11, 18, 62), (8, 58, 22), (-5, 76, 8))}{cuts("gm", (11, 30, 50), (-9, 8, 78), (6, 64, 20))}
+@media (prefers-reduced-motion:reduce){{.loop{{display:none}}}}'''
+    # The name goes dark with the room, and each lamp brings back its own half.
+    style += '''.l1{animation:l1 10s linear infinite}@keyframes l1{0%,19.5%{opacity:1}20.5%{opacity:.5}21.5%{opacity:.9}23%,68.9%{opacity:.2}69%,100%{opacity:1}}
+.l2{animation:l2 10s linear infinite}@keyframes l2{0%,19.5%{opacity:1}20.5%{opacity:.5}21.5%{opacity:.9}23%,45%{opacity:.2}45.4%{opacity:1}46%{opacity:.5}46.8%,100%{opacity:1}}
+.lit{opacity:0;animation:lit 10s linear infinite}@keyframes lit{0%,36%{opacity:0}36.4%{opacity:1}37%{opacity:.4}37.8%,68.9%{opacity:1}69%,100%{opacity:0}}'''
+    more = f'''<clipPath id="in"><path d="M2,2H{W - 30}L{W - 2},30V{H - 2}H30L2,{H - 30}Z"/></clipPath>
+<linearGradient id="left"><stop offset="0" stop-color="{BG}" stop-opacity=".55"/><stop offset=".48" stop-color="{BG}" stop-opacity="0"/></linearGradient>{"".join(defs)}'''
+    return svg(W, H, "Zakarya Oukil. Junior penetration tester and software engineer, master’s student in cybersecurity. eJPT and BTL1 certified, studying for Security+. My face in the rain, lit red from one side and blue from the other. The power cuts, lightning strikes, and the lamps come back one by one.", t, body, style, more)
 
 
 def heading(number, text, both=False):
@@ -247,5 +231,5 @@ if __name__ == "__main__":
                            (("4", "Scrapy spiders"), ("Express", "and Monaco editor"), ("TypeScript", "with Python")), windows),
         "bench": bench(), "kit": kit(), "b-site": button("ZAKARYAOUKIL.COM", "my site"), "b-linkedin": button("LINKEDIN", "zakaryaoukil")}
     for name, text in pictures.items():
-        (OUT / f"{name}.svg").write_text(text)
+        (OUT / f"{name}.svg").write_text(text, encoding="utf-8", newline="\n")
         print(f"{name}.svg", len(text) // 1000, "KB")
